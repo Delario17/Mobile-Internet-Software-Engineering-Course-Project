@@ -58,6 +58,14 @@ entry/src/main/ets/
 
 ## 构建与验证
 
+首次克隆后，在项目根目录运行以下命令生成本地构建配置。已有配置会保留。
+
+```bash
+cp -n build-profile.example.json5 build-profile.json5
+```
+
+模板使用 SDK 6.0.0（API 20），默认不含签名。需要真机签名时，在 DevEco Studio 中配置本地证书。根目录的 `build-profile.json5` 由 Git 忽略，模块配置 `entry/build-profile.json5` 仍由 Git 跟踪。
+
 当前仓库上级目录包含中文字符，Hvigor 命令行会拒绝该路径。将工程同步到 ASCII 临时路径后构建：
 
 ```bash

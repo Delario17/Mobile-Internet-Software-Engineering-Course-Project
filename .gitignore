@@ -1,1 +1,63 @@
+# macOS and IDE state
 .DS_Store
+.idea/
+*.iml
+.preview/
+.local/
+*.log
+
+# Hvigor, package managers and native build caches
+.hvigor/
+oh_modules/
+node_modules/
+.ohpm/
+.cxx/
+.externalNativeBuild/
+build/
+*.hap
+*.hsp
+*.har
+*.app
+*.app.zip
+*.hap.zip
+
+# DevEco Studio writes local signing credentials into the root profile.
+# Keep the unsigned build-profile.example.json5 and module profiles tracked.
+/build-profile.json5
+/build-profile.json5.*
+/build-profile.json5~
+local.properties
+local.properties.*
+signing.properties
+keystore.properties
+key.properties
+.ohpmrc
+.npmrc
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Signing materials, certificates and private keys
+.signing/
+signing/
+keystore/
+certificates/
+*.p12
+*.pfx
+*.p7b
+*.p7c
+*.p8
+*.jks
+*.keystore
+*.bks
+*.pem
+*.key
+*.csr
+*.cer
+*.crt
+*.der
+*.pk8
+*.mobileprovision
+id_rsa
+id_ed25519
