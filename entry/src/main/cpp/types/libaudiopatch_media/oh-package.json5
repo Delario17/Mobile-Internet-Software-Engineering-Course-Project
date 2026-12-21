@@ -1,0 +1,8 @@
+{
+  "name": "libaudiopatch_media.so",
+  "version": "1.0.0",
+  "description": "AudioPatch native offline PCM media bridge",
+  "main": "",
+  "types": "./index.d.ts",
+  "license": "Apache-2.0"
+}

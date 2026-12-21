@@ -1,29 +1,86 @@
 # AudioPatch
 
-基于转写文本的本地音频局部重录应用。原生 ArkTS / ArkUI，HarmonyOS Stage 模型，最低兼容版本固定为 HarmonyOS 6.0.0（API 20）。产品设计见 [需求规格](项目一需求规格说明.md)、[架构](项目一架构设计.md) 和 [详细设计](详细设计.md)。
+AudioPatch 是一个完全离线的 HarmonyOS 音频局部重录应用。用户先连续录制或导入完整音频，应用把语音整理为带时间范围的句段；用户选择一句进行补录，新的录音作为独立候选保存，只有明确采用后才进入成片时间轴。源录音在整个编辑过程中保持不变。
 
-## 原生构建
+## 技术基线
 
-1. 安装支持 HarmonyOS 6.0.0 API 20 的 DevEco Studio 和相应 SDK。
-2. 将工程放在只含英文字母、数字、连字符、下划线、英文括号、空格、句点或 `@` 的路径中；Hvigor 6.26 会拒绝当前含“赛道三”的路径。再用 DevEco 26.0.0 打开工程根目录，同步 hvigor 和 ohpm 依赖。`hvigor/hvigor-config.json5` 的 `modelVersion` 为 IDE 开发态版本 `26.0.0`，最低兼容版本仍由 `build-profile.json5` 固定为 `6.0.0(20)`；仅使用 IDE 配套的官方构建插件。
-3. 在工程结构的 Signing Configs 中配置本机调试签名，关联 `default` 产品。证书、密码、设备 UDID、签名配置和 `local.properties` 属于本机配置，不应提交仓库。
-4. 在 API 20 及以上的官方模拟器或鸿蒙手机上选择 `entry` 运行。第一次点击“完整录制”时由系统请求麦克风权限；允许后可暂停、继续并结束保存。模拟器录音依赖宿主机麦克风输入。正式验收仍需参考手机、飞行模式和异常恢复测试。
+- ArkTS、ArkUI、Stage 模型
+- `compatibleSdkVersion: 6.0.0(20)`
+- Phone、Tablet
+- 应用私有目录持久化；模块未申请网络权限
+- 官方 `AVRecorder`、`AudioViewPicker`、`AVMetadataExtractor`、Core Speech Kit、
+  `AudioRenderer`、Native AVCodec、`fileIo`、权限与 SHA-256 API
 
-命令行构建：设置 `HARMONY_HVIGORW` 为本机 DevEco 中真实存在的官方 `hvigorw`/`hvigorw.js`，运行 `npm run build:harmony`。使用 JS 包装器时，可设置 `HARMONY_NODE` 为 DevEco 配套的 Node 可执行文件。SDK、JDK、ohpm 和签名由 DevEco 配置；此脚本不替代 SDK 安装。缺少工具时退出码为 2。`modelVersion` 是工程开发态版本，不等于 `compatibleSdkVersion`，使用更新 IDE 时按官方同步提示处理开发态配置，最低兼容 API 20 不变。
+## 已实现流程
 
-## 开发检查
+1. 创建“完整录制”或“导入音频”项目，可选填写提纲和专业词。
+2. 使用 `AVRecorder` 完成开始、暂停、继续、停止和 AAC/M4A 文件写入。
+3. 使用系统音频选择器导入文件，并复制到项目私有目录。
+4. 使用 `AVMetadataExtractor` 校验音轨、时长、采样率、声道、编码和文件大小，随后计算 SHA-256 并封存不可变源资产。
+5. Native AVCodec 将源资产规范化为共享 S16LE PCM；本地能量 VAD 生成真实短语范围，Core Speech Kit 在离线模式下识别每个范围。公开 API 不提供置信度，因此识别句段全部进入人工审核。
+6. 应用层支持句段改字、边界调整、相邻合并、按词元拆分、手动建段、逐句人工确认和最近一次编辑撤销；全部修改通过 expected HEAD 与 CAS 写入新修订。当前页面已接通改字、手动建段、逐句确认和撤销。
+7. 支持选中句段后局部补录。每次录音生成独立 `REPLACEMENT_RAW` 资产和候选版本，候选绑定 `segmentId + rangeRevision`；用户可以采用候选或恢复原音。
+8. 预览与导出共用确定性的 `RenderManifest`。Native 渲染器执行帧级裁切、静音、增益与短淡入淡出；预览通过 `AudioRenderer` 播放同一清单生成的 WAV，导出通过 `DocumentViewPicker` 发布 WAV。
+9. 项目、资产目录、识别产物、修订、操作回执、检查点和导出记录均保存在应用私有目录，应用启动后可恢复项目。
 
-Node 24 或更高版本；推荐 pnpm 11.19.0，仓库已提交锁文件。运行 `pnpm install --frozen-lockfile --ignore-scripts`，然后：
+## 华为能力接入状态
 
-```sh
-pnpm test
-pnpm run check
+| 能力 | 实现 | 状态 |
+| --- | --- | --- |
+| 离线普通话识别 | Core Speech Kit `speechRecognizer`，16 kHz/16 bit/单声道 PCM，640 字节分块 | 已接通，待目标手机验证离线模型与回调顺序 |
+| 短语时间范围 | 规范化 PCM 上的本地能量 VAD，范围映射回源资产原生帧 | 已接通；不生成虚假词级时间戳 |
+| 压缩音频解码 | Native `OH_AVSource`、`OH_AVDemuxer`、`OH_AudioCodec` | 已接通，具体格式取决于目标手机系统解码器 |
+| 时间轴试听 | `RenderManifest` → WAV → `AudioRenderer` | 已接通 |
+| 本地导出 | `RenderManifest` → WAV，`DocumentViewPicker` 发布 | 已接通 |
+| 小艺词级时间戳与置信度 | `XiaoyiTimedAlignmentAdapter` | API 20 未找到公开调用协议，正式运行路径不调用该适配器 |
+
+Core Speech 的公开 `SpeechRecognitionResult` 只有文本与完成状态。AudioPatch 使用 VAD 得到可验证的短语时间范围，将置信度标记为不可用并要求逐句人工确认。`XiaoyiTimedAlignmentAdapter` 保留唯一的 `TODO(HUAWEI_API)`，用于未来替换为公开的小艺词级时间对齐能力。
+
+官方资料：
+
+- [使用 AVRecorder 录制音频](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/using-avrecorder-for-recording)
+- [使用 AVMetadataExtractor 提取音视频元数据](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/avmetadataextractor)
+- [Core Speech Kit](https://developer.huawei.com/consumer/cn/sdk/core-speech-kit/)
+- [使用 AudioRenderer 播放 PCM](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/using-audiorenderer-for-playback)
+- [Native AudioCodec](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/capi-native-avcodec-audiocodec-h)
+
+## 目录
+
+```text
+entry/src/main/ets/
+├── domain/          # 句段、补录、修订、审核与渲染清单规则
+├── application/     # 录音、导入、识别、编辑、补录、预览、导出用例
+├── infrastructure/  # HarmonyOS 官方 API 与本地文件持久化适配器
+├── composition/     # 依赖装配与服务注册
+├── presentation/    # ArkUI 页面、组件、状态与 ViewModel
+└── pages/           # 应用入口页面
 ```
 
-也可运行 `npm install --ignore-scripts`、`npm test`、`npm run check`。TypeScript 5.9.3（Apache-2.0）用于开发层类型检查及测试转译，JSON5 2.2.3（MIT）用于工程配置检查，两者不进入鸿蒙应用。测试不依赖 VS Code 安装路径。
+## 构建与验证
 
-`npm run check` 检查平台无关代码、API 20 配置、Stage、页面与字符串资源、离线权限；不等价于 ArkTS 编译。CI 同样只执行这些可移植检查。
+当前仓库上级目录包含中文字符，Hvigor 命令行会拒绝该路径。将工程同步到 ASCII 临时路径后构建：
 
-## 当前交付范围
+```bash
+rsync -a --delete \
+  --exclude .git --exclude .hvigor --exclude oh_modules --exclude build \
+  ./ /tmp/AudioPatchBuild/
 
-以 [实现进度](docs/implementation-status.md) 为准。完整录音、导入、源音频/候选试听、局部重录和中文离线自动识别已接入官方系统能力。识别使用 CoreSpeechKit offline 模式，真实 PCM 经停顿分窗后生成待确认句段；不提供词级精确时间戳或数值置信度。全文预览与本地WAV导出已接入共享PCM渲染管线；逐功能实测状态及未验项见[功能测试矩阵](docs/functional-test-matrix.md)。没有生产演示转写或云端回退。操作与验收见 [离线识别案例](docs/offline-asr-acceptance.md)。正式签名仍需开发者账号/设备授权。
+cd /tmp/AudioPatchBuild
+
+DEVECO_SDK_HOME='/Applications/DevEco-Studio 26.0.app/Contents/sdk' \
+  '/Applications/DevEco-Studio 26.0.app/Contents/tools/hvigor/bin/hvigorw' \
+  --mode module -p product=default -p module=entry@default \
+  clean assembleHap --no-daemon
+```
+
+参考测试：
+
+```bash
+node tests/domain-reference.cjs
+node tests/application-edit-reference.cjs
+node tests/application-replacement-reference.cjs
+node tests/presentation-flow-reference.cjs
+node tests/speech-recognition-reference.cjs
+```
+
+当前验证结果：五组参考测试通过，API 20 ArkTS、Native C++、资源编译与 `assembleHap` 均成功。未配置签名，构建产物为 unsigned HAP。`tests/prototype.cjs` 需要另行安装 Playwright，未纳入当前工程构建。

@@ -1,0 +1,10 @@
+{
+  "float": [
+    { "name": "page_horizontal_padding", "value": "20vp" },
+    { "name": "title_size", "value": "24fp" },
+    { "name": "body_size", "value": "15fp" },
+    { "name": "caption_size", "value": "12fp" },
+    { "name": "button_height", "value": "52vp" },
+    { "name": "card_radius", "value": "16vp" }
+  ]
+}

@@ -1,0 +1,1 @@
+# AudioPatch release obfuscation is disabled until the API 20 media adapters are integrated.

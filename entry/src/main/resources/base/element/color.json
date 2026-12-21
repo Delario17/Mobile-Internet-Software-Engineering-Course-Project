@@ -1,1 +1,23 @@
-{ "color": [{ "name": "start_window_background", "value": "#F6F8F7" }] }
+{
+  "color": [
+    { "name": "start_window_background", "value": "#F5F6F3" },
+    { "name": "page_background", "value": "#F5F6F3" },
+    { "name": "surface", "value": "#FFFFFFFF" },
+    { "name": "surface_muted", "value": "#ECEFEB" },
+    { "name": "primary", "value": "#2545D6" },
+    { "name": "primary_pressed", "value": "#1C39B8" },
+    { "name": "primary_soft", "value": "#E9EDFC" },
+    { "name": "primary_text", "value": "#1936AA" },
+    { "name": "text_primary", "value": "#1B1F23" },
+    { "name": "text_secondary", "value": "#59616A" },
+    { "name": "text_tertiary", "value": "#7D858C" },
+    { "name": "divider", "value": "#DDE1DC" },
+    { "name": "warning", "value": "#9B5A00" },
+    { "name": "warning_soft", "value": "#FFF2D8" },
+    { "name": "danger", "value": "#B33A2A" },
+    { "name": "danger_soft", "value": "#FCE9E5" },
+    { "name": "timeline_background", "value": "#1B1F23" },
+    { "name": "timeline_source", "value": "#747C84" },
+    { "name": "white", "value": "#FFFFFFFF" }
+  ]
+}

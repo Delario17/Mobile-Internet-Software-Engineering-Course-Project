@@ -1,1 +1,8 @@
-{ "string": [{ "name": "app_name", "value": "AudioPatch" }] }
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "AudioPatch"
+    }
+  ]
+}

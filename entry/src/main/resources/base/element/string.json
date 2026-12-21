@@ -1,428 +1,176 @@
 {
   "string": [
-    {
-      "name": "module_desc",
-      "value": "本地音频编辑"
-    },
-    {
-      "name": "home_title",
-      "value": "录完一整段，只重录其中一句"
-    },
-    {
-      "name": "record_full",
-      "value": "完整录制"
-    },
-    {
-      "name": "pause_recording",
-      "value": "暂停录制"
-    },
-    {
-      "name": "resume_recording",
-      "value": "继续录制"
-    },
-    {
-      "name": "finish_recording",
-      "value": "结束并保存"
-    },
-    {
-      "name": "recording_started",
-      "value": "正在录制整段音频"
-    },
-    {
-      "name": "recording_paused",
-      "value": "录制已暂停"
-    },
-    {
-      "name": "recording_resumed",
-      "value": "已继续录制"
-    },
-    {
-      "name": "recording_failed",
-      "value": "录音失败，未创建项目。请检查麦克风和可用空间后重试。"
-    },
-    {
-      "name": "import_failed",
-      "value": "导入失败，文件可能不受支持或已损坏。"
-    },
-    {
-      "name": "imported",
-      "value": "音频已导入"
-    },
-    {
-      "name": "playback_failed",
-      "value": "播放失败，未确认试听结果。"
-    },
-    {
-      "name": "audition_completed",
-      "value": "试听已完成"
-    },
-    {
-      "name": "retake_failed",
-      "value": "重录失败，源录音未被修改。"
-    },
-    {
-      "name": "retake_too_short",
-      "value": "这段重录不足 0.3 秒，已丢弃。源录音保持不变。"
-    },
-    {
-      "name": "retake_started",
-      "value": "正在重录当前句段"
-    },
-    {
-      "name": "retake_paused",
-      "value": "重录已暂停"
-    },
-    {
-      "name": "pause_retake",
-      "value": "暂停重录"
-    },
-    {
-      "name": "resume_retake",
-      "value": "继续重录"
-    },
-    {
-      "name": "finish_retake",
-      "value": "完成并保存候选"
-    },
-    {
-      "name": "microphone_denied",
-      "value": "当前运行环境没有可用的麦克风权限，无法录音。DevEco 预览器不支持真实录音；请在官方模拟器或真机中允许麦克风权限后重试。"
-    },
-    {
-      "name": "microphone_reason",
-      "value": "用于录制完整音频和局部重录"
-    },
-    {
-      "name": "import_audio",
-      "value": "导入音频"
-    },
-    {
-      "name": "optional_inputs",
-      "value": "讲稿、提纲与专业词（可选）"
-    },
-    {
-      "name": "script_placeholder",
-      "value": "讲稿、提纲或专业词"
-    },
-    {
-      "name": "projects",
-      "value": "我的项目"
-    },
-    {
-      "name": "empty_projects",
-      "value": "还没有录音项目"
-    },
-    {
-      "name": "restore",
-      "value": "重新加载项目"
-    },
-    {
-      "name": "delete_project",
-      "value": "删除项目"
-    },
-    {
-      "name": "delete_project_confirm",
-      "value": "删除后会清理源录音、修订和本地编辑记录，且无法恢复。确定删除这个项目吗？"
-    },
-    {
-      "name": "confirm_delete",
-      "value": "确认删除"
-    },
-    {
-      "name": "cancel_delete",
-      "value": "取消删除"
-    },
-    {
-      "name": "project_deleted",
-      "value": "项目和本地录音已删除"
-    },
-    {
-      "name": "project_delete_failed",
-      "value": "项目删除失败，原有录音和编辑记录仍保留。"
-    },
-    {
-      "name": "cancel",
-      "value": "取消"
-    },
-    {
-      "name": "retry",
-      "value": "重试"
-    },
-    {
-      "name": "processing",
-      "value": "正在处理"
-    },
-    {
-      "name": "capability_unavailable",
-      "value": "此功能尚未接入设备能力，未创建录音或修改项目。"
-    },
-    {
-      "name": "operation_cancelled",
-      "value": "操作已取消"
-    },
-    {
-      "name": "operation_busy",
-      "value": "请等待当前操作完成"
-    },
-    {
-      "name": "operation_failed",
-      "value": "操作失败，项目未更新，请重试。"
-    },
-    {
-      "name": "project_required",
-      "value": "请先录制或导入音频"
-    },
-    {
-      "name": "review_required",
-      "value": "请先核对识别文字与音频边界"
-    },
-    {
-      "name": "editor",
-      "value": "句段编辑"
-    },
-    {
-      "name": "select_sentence",
-      "value": "请选择要重录的句段"
-    },
-    {
-      "name": "retake",
-      "value": "重录所选句段"
-    },
-    {
-      "name": "preview",
-      "value": "全文预览"
-    },
-    {
-      "name": "export",
-      "value": "导出音频"
-    },
-    {
-      "name": "recognize",
-      "value": "识别与分句"
-    },
-    {
-      "name": "no_segments",
-      "value": "尚未生成识别句段"
-    },
-    {
-      "name": "segment_required",
-      "value": "请选择要重录的句段"
-    },
-    {
-      "name": "confirm_text",
-      "value": "已核对识别文字"
-    },
-    {
-      "name": "confirm_range",
-      "value": "已核对音频起止边界"
-    },
-    {
-      "name": "confirm_review",
-      "value": "确认此句"
-    },
-    {
-      "name": "saved",
-      "value": "修改已保存"
-    },
-    {
-      "name": "restore_failed",
-      "value": "未能读取本地项目。请检查设备存储能力是否已接入；原有文件不会被覆盖。"
-    },
-    {
-      "name": "damaged_projects",
-      "value": "部分项目的恢复记录损坏，已保留原文件。你可以继续打开其他有效项目。"
-    },
-    {
-      "name": "open_project",
-      "value": "%s · %s 秒"
-    },
-    {
-      "name": "take_number",
-      "value": "补录版本 %s"
-    },
-    {
-      "name": "save_failed",
-      "value": "未能保存，项目保留上次成功保存的状态。请检查设备存储能力或可用空间后重试。"
-    },
-    {
-      "name": "recovery_warning",
-      "value": "已保留有效项目，但恢复记录不完整。请检查可用空间，继续编辑前核对当前内容。"
-    },
-    {
-      "name": "invalid_edit",
-      "value": "无法应用修改：请检查时间是否在源音频内、起点早于终点且不与其他句段重叠。拆分点必须在句段内部，合并必须选择相邻句段。"
-    },
-    {
-      "name": "audition_required",
-      "value": "请先完整试听源音频范围，再核对声音边界。播放未接入或试听失败时不能确认。"
-    },
-    {
-      "name": "nothing_to_undo",
-      "value": "没有可撤销的修改"
-    },
-    {
-      "name": "text_only_notice",
-      "value": "修改文字只修正显示内容，不改变声音；修改声音请重录。"
-    },
-    {
-      "name": "edit_text",
-      "value": "句段文字"
-    },
-    {
-      "name": "save_text",
-      "value": "保存文字修改"
-    },
-    {
-      "name": "source_seconds",
-      "value": "时间按源音频计算，单位为秒，最多六位小数。"
-    },
-    {
-      "name": "start_seconds",
-      "value": "起点（秒）"
-    },
-    {
-      "name": "end_seconds",
-      "value": "终点（秒）"
-    },
-    {
-      "name": "range_value",
-      "value": "源范围：%s — %s 秒"
-    },
-    {
-      "name": "selected_sentence",
-      "value": "已选中此句"
-    },
-    {
-      "name": "pending_review",
-      "value": "待确认"
-    },
-    {
-      "name": "reviewed",
-      "value": "已确认"
-    },
-    {
-      "name": "using_source",
-      "value": "当前使用原音频"
-    },
-    {
-      "name": "using_take",
-      "value": "当前使用补录版本"
-    },
-    {
-      "name": "audition_source",
-      "value": "试听原音频范围"
-    },
-    {
-      "name": "take_versions",
-      "value": "兼容当前范围的补录版本"
-    },
-    {
-      "name": "audition_take",
-      "value": "试听此版本"
-    },
-    {
-      "name": "adopt_take",
-      "value": "使用此版本"
-    },
-    {
-      "name": "restore_source",
-      "value": "恢复原音频"
-    },
-    {
-      "name": "advanced_edit",
-      "value": "范围、拆分与合并"
-    },
-    {
-      "name": "range_change_notice",
-      "value": "更改范围、拆分或合并会恢复原音频，旧补录仍保留在历史中。保存后可撤销。"
-    },
-    {
-      "name": "save_range",
-      "value": "确认并保存范围"
-    },
-    {
-      "name": "split_seconds",
-      "value": "拆分点（源音频秒数）"
-    },
-    {
-      "name": "left_text",
-      "value": "拆分后前一句文字"
-    },
-    {
-      "name": "right_text",
-      "value": "拆分后后一句文字"
-    },
-    {
-      "name": "split_segment",
-      "value": "确认并拆分"
-    },
-    {
-      "name": "merge_next",
-      "value": "确认并与下一句合并"
-    },
-    {
-      "name": "manual_segment",
-      "value": "手动建立句段"
-    },
-    {
-      "name": "create_segment",
-      "value": "保存手动句段"
-    },
-    {
-      "name": "undo",
-      "value": "撤销上次修改"
-    },
-    {
-      "name": "review_title",
-      "value": "检查并确认"
-    },
-    {
-      "name": "pending_count",
-      "value": "还需确认 %s 句"
-    },
-    {
-      "name": "back_editor",
-      "value": "返回编辑"
-    },
-    {
-      "name": "operation_timeout",
-      "value": "操作超时，请重试。"
-    },
-    {
-      "name": "asr_existing_edits",
-      "value": "已有句段或重录版本。为保护编辑结果，请先撤销已有分句，或另建项目识别。"
-    },
-    {
-      "name": "asr_no_speech",
-      "value": "未识别到有效语音。源音频已保留，可以试听检查、重试识别或手动建立句段。"
-    },
-    {
-      "name": "asr_engine_failed",
-      "value": "设备离线语音识别启动或处理失败。请确认设备支持端侧中文识别并已安装系统语音服务后重试；源音频未修改。"
-    },
-    {
-      "name": "asr_decode_failed",
-      "value": "无法解码这段音频。请检查文件是否完整、包含有效音轨，或换用录制音频重试。"
-    },
-    {
-      "name": "asr_audio_too_long",
-      "value": "当前离线识别一次最多处理30分钟音频。请导入较短的音频，源音频未修改。"
-    },
-    {
-      "name": "asr_completed",
-      "value": "识别完成。句段范围依据真实音频停顿生成，文字和边界均需试听复核。"
-    },
-    {
-      "name": "render_failed",
-      "value": "无法生成或保存成片。请检查音频资产与可用空间；源录音和编辑结果已保留。"
-    },
-    {
-      "name": "export_completed",
-      "value": "WAV 成片已保存到你选择的位置，源录音和项目仍保留。"
-    },
-    {
-      "name": "back_home",
-      "value": "返回主页"
-    }
+    { "name": "module_desc", "value": "AudioPatch 主模块" },
+    { "name": "entry_ability_desc", "value": "AudioPatch 主界面" },
+    { "name": "microphone_permission_reason", "value": "用于完整录音和局部重录" },
+    { "name": "back", "value": "返回" },
+    { "name": "close", "value": "关闭" },
+    { "name": "cancel", "value": "取消" },
+    { "name": "save", "value": "保存" },
+    { "name": "continue_text", "value": "继续" },
+    { "name": "not_connected_title", "value": "能力尚未接入" },
+    { "name": "not_connected_body", "value": "这里需要接通 HarmonyOS API 20 对应的官方能力，并在真机完成验证。" },
+    { "name": "offline_badge", "value": "全程本地处理" },
+    { "name": "project_list_tagline", "value": "录完一整段，只重录其中一句" },
+    { "name": "project_list_subtitle", "value": "通过文字定位录音片段，源录音始终保留。" },
+    { "name": "new_project", "value": "新建项目" },
+    { "name": "creating_project", "value": "正在创建项目…" },
+    { "name": "empty_projects_title", "value": "还没有录音项目" },
+    { "name": "empty_projects_body", "value": "连续录完或导入一段音频，再从识别出的句子中选择需要重录的部分。" },
+    { "name": "project_storage", "value": "项目介绍" },
+    { "name": "create_project_title", "value": "新建项目" },
+    { "name": "record_whole_title", "value": "完整录制" },
+    { "name": "import_audio_title", "value": "导入音频" },
+    { "name": "input_mode_selected", "value": "已选择" },
+    { "name": "optional_inputs_title", "value": "提纲 · 可选" },
+    { "name": "source_capture_title", "value": "完整录制" },
+    { "name": "capture_ready", "value": "准备好后开始连续录制" },
+    { "name": "capture_ready_desc", "value": "中途可以暂停。结束后会保留一条完整的源录音。" },
+    { "name": "start_recording", "value": "开始录音" },
+    { "name": "capture_countdown_title", "value": "准备录音" },
+    { "name": "capture_countdown_button", "value": "%d 秒后开始" },
+    { "name": "starting_recording", "value": "正在启动录音…" },
+    { "name": "pause_recording", "value": "暂停" },
+    { "name": "resume_recording", "value": "继续录音" },
+    { "name": "finish_recording", "value": "结束并整理句子" },
+    { "name": "recording_time", "value": "录音时长" },
+    { "name": "outline_reference", "value": "提纲参考" },
+    { "name": "no_outline", "value": "未填写提纲" },
+    { "name": "source_import_title", "value": "导入音频" },
+    { "name": "choose_audio_title", "value": "选择本地音频" },
+    { "name": "choose_audio_desc", "value": "选中后会先检查音轨、格式、时长和可用空间。" },
+    { "name": "choose_audio_button", "value": "选择音频文件" },
+    { "name": "source_protected", "value": "编辑使用应用内副本，原文件不会被修改。" },
+    { "name": "validation_pending", "value": "等待选择文件" },
+    { "name": "recognition_title", "value": "整理录音" },
+    { "name": "recognition_heading", "value": "正在把录音整理成可点击的句子" },
+    { "name": "recognition_body", "value": "识别、时间对应和分句都需要在设备本地完成。" },
+    { "name": "recognition_stage_read", "value": "读取音频" },
+    { "name": "recognition_stage_text", "value": "生成文字" },
+    { "name": "recognition_stage_align", "value": "将文字与声音对应" },
+    { "name": "recognition_stage_segment", "value": "整理句子" },
+    { "name": "recognition_stage_save", "value": "保存结果" },
+    { "name": "cancel_recognition", "value": "取消整理" },
+    { "name": "transcript_title", "value": "录音编辑" },
+    { "name": "transcript_empty_title", "value": "还没有可编辑的句子" },
+    { "name": "transcript_empty_body", "value": "完成端侧识别后，句子会按时间顺序显示在这里。" },
+    { "name": "retry_recognition", "value": "重试识别" },
+    { "name": "manual_segment", "value": "手动框选句段" },
+    { "name": "select_segment_hint", "value": "点击一句文字即可选中并试听" },
+    { "name": "select_segment_first", "value": "先选择一句" },
+    { "name": "rerecord_segment", "value": "重录第 %d 句" },
+    { "name": "modify_text", "value": "修改文字" },
+    { "name": "preview_selected_segment", "value": "试听这句" },
+    { "name": "stop_segment_preview", "value": "停止试听" },
+    { "name": "segment_preview_playing", "value": "正在试听" },
+    { "name": "source_audio", "value": "原始录音" },
+    { "name": "replacement_audio", "value": "补录版本" },
+    { "name": "preview_film", "value": "试听完整成片" },
+    { "name": "export_audio", "value": "导出" },
+    { "name": "timeline_source_label", "value": "源录音 · 始终保留" },
+    { "name": "timeline_film_label", "value": "成片时间轴" },
+    { "name": "replacement_title", "value": "局部重录" },
+    { "name": "replacement_target", "value": "本次只重录所选句子" },
+    { "name": "listen_previous", "value": "先听上一句结尾" },
+    { "name": "no_previous_segment", "value": "当前是第一句，没有上一句" },
+    { "name": "start_rerecording", "value": "开始重录" },
+    { "name": "replacement_recording_active", "value": "正在录音" },
+    { "name": "stop_save_candidate", "value": "停止并保存候选" },
+    { "name": "candidate_versions", "value": "候选版本" },
+    { "name": "candidate_empty", "value": "还没有补录候选" },
+    { "name": "candidate_empty_desc", "value": "每次重录会保存为独立候选，采用前不会改变成片。" },
+    { "name": "preview_title", "value": "完整成片" },
+    { "name": "preview_empty_title", "value": "还没有可试听的时间轴" },
+    { "name": "preview_empty_body", "value": "识别出句段后，原音和采用的补录会在这里组成完整成片。" },
+    { "name": "play_film", "value": "播放成片" },
+    { "name": "compare_source", "value": "对比源录音" },
+    { "name": "export_title", "value": "导出成片" },
+    { "name": "export_body", "value": "预览与导出使用同一份编辑时间轴。" },
+    { "name": "output_format", "value": "输出格式" },
+    { "name": "file_name", "value": "文件名" },
+    { "name": "file_name_placeholder", "value": "请输入文件名" },
+    { "name": "choose_save_location", "value": "选择保存位置并导出" },
+    { "name": "status_idle", "value": "等待操作" },
+    { "name": "source_time_zero", "value": "00:00.0" },
+    { "name": "storage_title", "value": "项目介绍" },
+    { "name": "storage_local_title", "value": "项目文件保存在本机" },
+    { "name": "storage_local_body", "value": "源录音、识别文字、补录候选和编辑决策保存在应用私有目录。" },
+    { "name": "storage_source_title", "value": "源录音保持不变" },
+    { "name": "storage_source_body", "value": "局部重录只改变成片的版本选择，导出时生成新文件。" },
+    { "name": "no_selected_segment", "value": "未选择句子" }
+    ,{ "name": "operation_failed_title", "value": "操作未完成" }
+    ,{ "name": "operation_failed_body", "value": "项目仍保留在本机，请重试当前操作。" }
+    ,{ "name": "project_name_label", "value": "项目名称" }
+    ,{ "name": "project_phase_new", "value": "等待录音或导入" }
+    ,{ "name": "project_phase_acquiring", "value": "正在获取音频" }
+    ,{ "name": "project_phase_source_ready", "value": "音频已就绪" }
+    ,{ "name": "project_phase_recognizing", "value": "正在整理录音" }
+    ,{ "name": "project_phase_editable", "value": "可以继续编辑" }
+    ,{ "name": "project_phase_recovery", "value": "需要恢复" }
+    ,{ "name": "operation_in_progress", "value": "正在处理…" }
+    ,{ "name": "edit_text_title", "value": "修改这句文字" }
+    ,{ "name": "edit_text_hint", "value": "只修正显示文字，不改变声音。" }
+    ,{ "name": "save_text", "value": "保存文字" }
+    ,{ "name": "undo_text_change", "value": "撤销文字修改" }
+    ,{ "name": "restore_source", "value": "恢复这一句的原始录音" }
+    ,{ "name": "candidate_version_name", "value": "补录候选 %d" }
+    ,{ "name": "candidate_selected", "value": "当前采用" }
+    ,{ "name": "use_this_version", "value": "采用此版本" }
+    ,{ "name": "recognition_ready_title", "value": "源录音已就绪" }
+    ,{ "name": "recognition_ready_body", "value": "可以重新开始本地识别，已有源录音保持不变。" }
+    ,{ "name": "recognition_failed_title", "value": "本地识别未完成" }
+    ,{ "name": "recognition_failed_body", "value": "错误代码：%s。源录音已保留，可以直接重试。" }
+    ,{ "name": "cancelling_operation", "value": "正在停止当前操作…" }
+    ,{ "name": "listen_candidate", "value": "试听此候选" }
+    ,{ "name": "listen_candidate_context", "value": "试听前后句" }
+    ,{ "name": "cancel_rerecording", "value": "放弃本次重录" }
+    ,{ "name": "delete_candidate", "value": "删除此候选" }
+    ,{ "name": "delete_candidate_title", "value": "删除候选版本 %d？" }
+    ,{ "name": "delete_candidate_body", "value": "删除后将从候选列表中移除。若这是当前采用版本，这一句将恢复为源录音。" }
+    ,{ "name": "confirm_delete_candidate", "value": "确认删除" }
+    ,{ "name": "listen_source_candidate", "value": "试听这一句的源录音" }
+    ,{ "name": "pause_playback", "value": "暂停播放" }
+    ,{ "name": "playback_playing", "value": "正在播放" }
+    ,{ "name": "playback_idle", "value": "等待播放" }
+    ,{ "name": "export_rendering", "value": "正在生成 WAV 文件" }
+    ,{ "name": "export_completed", "value": "成片已保存" }
+    ,{ "name": "export_success_title", "value": "✓ 导出成功" }
+    ,{ "name": "export_success_body", "value": "成片已保存到你选择的位置。" }
+    ,{ "name": "done", "value": "完成" }
+    ,{ "name": "cancel_export", "value": "取消导出" }
+    ,{ "name": "manual_segment_title", "value": "手动添加句段" }
+    ,{ "name": "manual_segment_desc", "value": "输入源录音中的起止秒数和对应文字。句段范围不能与已有句段重叠。" }
+    ,{ "name": "manual_start_seconds", "value": "开始秒数" }
+    ,{ "name": "manual_end_seconds", "value": "结束秒数" }
+    ,{ "name": "manual_text_placeholder", "value": "这段声音对应的文字" }
+    ,{ "name": "add_manual_segment", "value": "添加句段" }
+    ,{ "name": "recovery_completed", "value": "已结束 %d 个上次中断的操作，已保存的源录音和编辑结果仍可继续使用。" }
+    ,{ "name": "delete_project", "value": "删除" }
+    ,{ "name": "delete_project_title", "value": "删除“%s”？" }
+    ,{ "name": "delete_project_body", "value": "这个项目的录音、文字、补录版本和编辑记录将从本机删除。" }
+    ,{ "name": "confirm_delete_project", "value": "确认删除" }
+    ,{ "name": "deleting_project", "value": "正在删除…" }
+    ,{ "name": "press_again_to_exit", "value": "再按一次退出 AudioPatch" }
+    ,{ "name": "delete_current_segment", "value": "删除当前句" }
+    ,{ "name": "delete_segment_title", "value": "删除第 %d 句？" }
+    ,{ "name": "delete_segment_body", "value": "这句话及其补录候选会从文字和成片中移除。" }
+    ,{ "name": "confirm_delete_segment", "value": "确认删除" }
+    ,{ "name": "insert_segment", "value": "新增一句录音" }
+    ,{ "name": "insert_segment_title", "value": "新增一句录音" }
+    ,{ "name": "insert_anchor", "value": "以第 %d 句为插入位置" }
+    ,{ "name": "insert_position", "value": "新增录音放在哪里" }
+    ,{ "name": "insert_before", "value": "当前句之前" }
+    ,{ "name": "insert_after", "value": "当前句之后" }
+    ,{ "name": "insert_recognition_hint", "value": "录音结束后，将在设备本地自动识别这一句的文字。" }
+    ,{ "name": "insert_recognizing", "value": "正在识别这句录音" }
+    ,{ "name": "start_insert_recording", "value": "开始录制新句" }
+    ,{ "name": "cancel_insert_recording", "value": "放弃本次新增" }
+    ,{ "name": "insert_recording_active", "value": "正在录制新句" }
+    ,{ "name": "stop_save_insert", "value": "停止并加入录音" }
+    ,{ "name": "sentence_gap_value", "value": "句间间隔 %s 秒 · 点击调整" }
+    ,{ "name": "set_sentence_gap", "value": "设置这两句之间的间隔" }
+    ,{ "name": "gap_seconds", "value": "%s 秒" }
+    ,{ "name": "clear_sentence_gap", "value": "设为 0 秒" }
+    ,{ "name": "save_sentence_gap", "value": "保存间隔" }
   ]
 }

@@ -1,14 +1,1 @@
 .DS_Store
-node_modules/
-.idea/
-.hvigor/
-oh_modules/
-entry/build/
-entry/.preview/
-build/
-local.properties
-*.p12
-*.p7b
-
-# Native CMake generated build state
-.cxx/

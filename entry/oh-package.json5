@@ -1,7 +1,11 @@
 {
   "name": "entry",
   "version": "1.0.0",
+  "description": "AudioPatch entry module",
+  "main": "",
+  "author": "AudioPatch Team",
+  "license": "Apache-2.0",
   "dependencies": {
-    "libaudiopcm.so": "file:./src/main/cpp/types/libaudiopcm"
+    "libaudiopatch_media.so": "file:./src/main/cpp/types/libaudiopatch_media"
   }
 }

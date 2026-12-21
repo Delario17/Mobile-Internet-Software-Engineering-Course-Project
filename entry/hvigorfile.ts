@@ -1,2 +1,6 @@
 import { hapTasks } from '@ohos/hvigor-ohos-plugin';
-export default { system: hapTasks, plugins: [] };
+
+export default {
+  system: hapTasks,
+  plugins: []
+};
